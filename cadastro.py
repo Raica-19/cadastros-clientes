@@ -11,7 +11,7 @@ def gerar_novo_id(clientes):
     else:
         return max(c["id"] for c in clientes) + 1
 
-def salvar_cliente(nome, cpf, email, telefone, janela):
+def salvar_cliente(nome, cpf, email, telefone, endereco, janela):
     if not nome.strip():
         messagebox.showerror("Erro", "O campo Nome não pode estar vazio!")
         return
@@ -23,6 +23,9 @@ def salvar_cliente(nome, cpf, email, telefone, janela):
         return
     elif not telefone.strip():
         messagebox.showerror("Erro", "O campo Telefone não pode estar vazio!")
+        return
+    elif not endereco.strip():
+        messagebox.showerror("Erro", "O campo Endereço não pode estar vazio!")
         return
 
     if os.path.exists(ARQUIVO_CLIENTES):
@@ -41,7 +44,8 @@ def salvar_cliente(nome, cpf, email, telefone, janela):
         "nome": nome.strip(),
         "cpf": cpf.strip(),
         "email": email.strip(),
-        "telefone": telefone.strip()
+        "telefone": telefone.strip(),
+        "endereco": endereco.strip()
     }
 
     clientes.append(cliente)
@@ -55,7 +59,7 @@ def abrir_cadastro(master=None):
     """Abre a janela de cadastro de clientes como Toplevel"""
     cadastro = tk.Toplevel(master)
     cadastro.title("Cadastro de Cliente")
-    cadastro.geometry("350x250")
+    cadastro.geometry("350x300")
     cadastro.resizable(False, False)
 
     tk.Label(cadastro, text="Nome:").place(x=20, y=20)
@@ -74,6 +78,10 @@ def abrir_cadastro(master=None):
     entry_telefone = tk.Entry(cadastro, width=30)
     entry_telefone.place(x=100, y=140)
 
+    tk.Label(cadastro, text="Endereço:").place(x=20, y=180)
+    entry_endereco = tk.Entry(cadastro, width=30)
+    entry_endereco.place(x=100, y=180)
+
     tk.Button(
         cadastro,
         text="Salvar",
@@ -82,8 +90,9 @@ def abrir_cadastro(master=None):
             entry_cpf.get(),
             entry_email.get(),
             entry_telefone.get(),
+            entry_endereco.get(),
             cadastro
         )
-    ).place(x=140, y=190)
+    ).place(x=140, y=230)
 
     return cadastro
